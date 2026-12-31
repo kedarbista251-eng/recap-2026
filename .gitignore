@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+
+# Host / home directory exclusions
+.android/
+.gradle/
+.gemini/
+.config/
+.cache/
+.local/
+.npm/
+.bun/
+.ssh/
+.bashrc
+.bash_logout
+.profile
+.gitconfig
+.bash_history
+upload/

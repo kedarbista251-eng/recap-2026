@@ -1,0 +1,44 @@
+# Recap ’26 — Interactive 2026 Photo Year in Review
+
+Turn your 2026 photos into an interactive tap-through story, discover your 2026 camera-roll personality, and download ready-to-share **9:16 Story Cards** and **1:1 Post Cards** — right in your browser.
+
+**Live App:** https://recap-2026-876288626566.asia-southeast1.run.app
+
+## Features
+
+- **Effortless Photo Import:** Tap to select from your phone or laptop, drag & drop a folder anywhere on the page, paste images with `Ctrl+V / Cmd+V`, or import via the **Google Photos Picker API**.
+- **1-Click Interactive Sample Mode:** Try the full experience immediately with generated 2026 sample frames—no account or upload required to preview.
+- **Automatic EXIF & Analytics:** Extracts capture dates and camera models client-side using `exifr`, groups chapters by month and season, and computes your peak month and active days.
+- **2026 Vibes, Emoji Tags & Personality Archetype:** Switch between vibes (*Core Memories*, *Main Character*, *Chaos & Coffee*, *Locked In*), tag favorite moments (`🔥 Core`, `🎓 Campus`, `✈️ Trip`, `😂 Chaos`, `❤️ Squad`), and unlock a dynamic 2026 archetype card.
+- **Tap & Swipe Story Mode:** Full-screen story deck with live animated progress bars, mobile touch swipe, tap-left/tap-right navigation, and 4 editorial color themes.
+- **Dual-Format Poster Export:** Client-side HTML5 Canvas renderer exports crisp **1080×1920 (9:16)** Instagram/WhatsApp Story cards and **1200×1200 (1:1)** LinkedIn/feed cards.
+- **Private Cloud Archive:** Optional Google Sign-In to save and reopen curated 2026 recaps with strict owner-only Firestore security rules.
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Vite, `exifr`, `lucide-react`
+- **Backend:** Express (`server.js`) serving the built SPA and secure authenticated Google Photos Picker API proxy endpoints
+- **Auth & Persistence:** Firebase Auth (Google Sign-In) & Cloud Firestore Enterprise with owner-scoped security rules (`firestore.rules`)
+- **Hosting:** Google Cloud Run
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+For production build & start:
+
+```bash
+npm run build
+npm start
+```
+
+### Optional: Google Photos Picker API Configuration
+
+To enable direct Google Photos Picker imports:
+
+1. Enable the **Google Photos Picker API** (`photospicker.googleapis.com`) in your Google Cloud project.
+2. Create an **OAuth 2.0 Web Client ID** and add your app origin (e.g., `http://localhost:8080` or your deployed URL) to **Authorized JavaScript Origins**.
+3. Set `VITE_GOOGLE_CLIENT_ID` (or runtime `GOOGLE_CLIENT_ID`)—or paste the public Client ID directly into the in-app Google Photos Settings modal.
