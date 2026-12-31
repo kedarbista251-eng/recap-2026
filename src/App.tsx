@@ -132,7 +132,12 @@ export default function App() {
   const handleLocalFiles = useCallback(
     async (fileList: FileList | File[], replaceDemo = true) => {
       const files = Array.from(fileList).filter(
-        (f) => f.type.startsWith('image/') || f.type.startsWith('video/')
+        (f) =>
+          f.type.startsWith('image/') ||
+          f.type.startsWith('video/') ||
+          f.name.toLowerCase().endsWith('.zip') ||
+          f.type === 'application/zip' ||
+          f.type === 'application/x-zip-compressed'
       );
       if (files.length === 0) return;
 
@@ -433,7 +438,7 @@ export default function App() {
         ref={fileInputRef}
         type="file"
         multiple
-        accept="image/*,video/*"
+        accept="image/*,video/*,.zip,application/zip"
         className="hidden"
         onChange={(e) => {
           if (e.target.files) void handleLocalFiles(e.target.files);
@@ -639,8 +644,10 @@ export default function App() {
                   : 'Tap or drop your 2026 photos'}
               </h2>
               <p className={`mx-auto mt-2 max-w-md text-sm ${cfg.muted}`}>
-                Select 5–50 favorite photos or videos from your camera roll, drag a folder here, or
-                paste an image with <kbd className="rounded bg-current/10 px-1.5 py-0.5 text-xs">Ctrl+V</kbd>.
+                Select 5–50 favorite photos, drop a Google Photos{' '}
+                <code className="rounded bg-current/10 px-1.5 py-0.5 text-xs">.zip</code> (no
+                unzipping needed!), or paste with{' '}
+                <kbd className="rounded bg-current/10 px-1.5 py-0.5 text-xs">Ctrl+V</kbd>.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <span

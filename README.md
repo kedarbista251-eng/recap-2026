@@ -6,9 +6,9 @@ Turn your 2026 photos into an interactive tap-through story, discover your 2026 
 
 ## Features
 
-- **Effortless Photo Import:** Tap to select from your phone or laptop, drag & drop a folder anywhere on the page, paste images with `Ctrl+V / Cmd+V`, or import via the **Google Photos Picker API**.
+- **Zero-Setup Photo Import:** Tap to select from your phone or laptop, drag & drop a **Google Photos `.zip` or Google Takeout archive** directly (unpacked right in your browser—no unzipping or OAuth setup needed!), or paste images with `Ctrl+V / Cmd+V`.
 - **1-Click Interactive Sample Mode:** Try the full experience immediately with generated 2026 sample frames—no account or upload required to preview.
-- **Automatic EXIF & Analytics:** Extracts capture dates and camera models client-side using `exifr`, groups chapters by month and season, and computes your peak month and active days.
+- **Automatic EXIF & Takeout Metadata:** Extracts capture dates and camera models client-side using `exifr` + `fflate` (including Google Takeout `.json` date/caption sidecars), grouping chapters by month and season.
 - **2026 Vibes, Emoji Tags & Personality Archetype:** Switch between vibes (*Core Memories*, *Main Character*, *Chaos & Coffee*, *Locked In*), tag favorite moments (`🔥 Core`, `🎓 Campus`, `✈️ Trip`, `😂 Chaos`, `❤️ Squad`), and unlock a dynamic 2026 archetype card.
 - **Tap & Swipe Story Mode:** Full-screen story deck with live animated progress bars, mobile touch swipe, tap-left/tap-right navigation, and 4 editorial color themes.
 - **Dual-Format Poster Export:** Client-side HTML5 Canvas renderer exports crisp **1080×1920 (9:16)** Instagram/WhatsApp Story cards and **1200×1200 (1:1)** LinkedIn/feed cards.
@@ -16,8 +16,8 @@ Turn your 2026 photos into an interactive tap-through story, discover your 2026 
 
 ## Tech Stack
 
-- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Vite, `exifr`, `lucide-react`
-- **Backend:** Express (`server.js`) serving the built SPA and secure authenticated Google Photos Picker API proxy endpoints
+- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Vite, `exifr`, `fflate`, `lucide-react`
+- **Backend:** Express (`server.js`) serving the built SPA and optional Google Photos Picker API proxy endpoints
 - **Auth & Persistence:** Firebase Auth (Google Sign-In) & Cloud Firestore Enterprise with owner-scoped security rules (`firestore.rules`)
 - **Hosting:** Google Cloud Run
 
@@ -35,10 +35,10 @@ npm run build
 npm start
 ```
 
-### Optional: Google Photos Picker API Configuration
+### Optional: Direct Google Photos Picker API (Self-Hosted)
 
-To enable direct Google Photos Picker imports:
+Google Photos `.zip` import works out of the box with zero configuration. If you also want to enable the optional direct Picker API button on your own deployment:
 
-1. Enable the **Google Photos Picker API** (`photospicker.googleapis.com`) in your Google Cloud project.
-2. Create an **OAuth 2.0 Web Client ID** and add your app origin (e.g., `http://localhost:8080` or your deployed URL) to **Authorized JavaScript Origins**.
-3. Set `VITE_GOOGLE_CLIENT_ID` (or runtime `GOOGLE_CLIENT_ID`)—or paste the public Client ID directly into the in-app Google Photos Settings modal.
+1. Enable `photospicker.googleapis.com` in your Google Cloud project.
+2. Create an OAuth 2.0 Web Client ID with your app origin under **Authorized JavaScript Origins**.
+3. Set `GOOGLE_CLIENT_ID` on your server environment—the 1-click Picker button will appear automatically.
